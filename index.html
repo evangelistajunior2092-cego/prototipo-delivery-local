@@ -1,0 +1,1477 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Delivery de Ouro Preto do Oeste, Rondônia — protótipo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f4f6f1; --surface:#ffffff; --surface-2:#eef3ea; --ink:#17211a; --muted:#4c5a50;
+    --line:#d5ded2; --green:#14663c; --green-dark:#0d4d2c; --green-soft:#dff0e2;
+    --orange:#e4571d; --orange-soft:#fde8dd; --yellow:#f2b705; --yellow-soft:#fdf3d3;
+    --blue:#1d6fb8; --blue-soft:#e0eef9; --pink:#c2437e; --pink-soft:#fbe4ef;
+    --purple:#6b4fa1; --purple-soft:#ece5f7; --danger:#b3261e; --danger-soft:#fbe7e5;
+    --shadow:0 10px 28px rgba(23,51,34,.10); --radius:18px;
+    --focus:#e4571d;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#101612; --surface:#1a221c; --surface-2:#222d25; --ink:#eef4ee; --muted:#b7c4b9;
+      --line:#334237; --green:#4cc07a; --green-dark:#8fd8ab; --green-soft:#1e3a28;
+      --orange:#ff8a50; --orange-soft:#3d271a; --yellow:#f2c94c; --yellow-soft:#3a3217;
+      --blue:#6db3e8; --blue-soft:#1c3042; --pink:#ef8fba; --pink-soft:#3d2231;
+      --purple:#bda3e8; --purple-soft:#2e2645; --danger:#ff9d97; --danger-soft:#40201e;
+      --shadow:0 10px 28px rgba(0,0,0,.35); --focus:#ffb27a;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important} }
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size:17px; line-height:1.55;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  body.has-cartbar{ padding-bottom:calc(196px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); }
+  @media(min-width:720px){ body.has-cartbar{ padding-bottom:calc(118px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); } }
+  h1,h2,h3{font-family:"Archivo", system-ui, sans-serif; line-height:1.15; margin:0}
+  p{margin:0}
+  button{font:inherit; cursor:pointer; min-height:48px}
+  input,select,textarea{font:inherit; color:var(--ink)}
+  :focus-visible{outline:3px solid var(--focus); outline-offset:3px; border-radius:6px}
+  button:focus, a:focus{outline:3px solid var(--focus); outline-offset:3px}
+  .wrap{max-width:1060px; margin:0 auto; padding:0 18px}
+  .skip{
+    position:absolute; left:16px; top:-80px; z-index:60; background:var(--ink); color:var(--bg);
+    padding:12px 18px; border-radius:0 0 12px 12px; font-weight:700; min-height:48px; display:inline-flex; align-items:center;
+  }
+  .skip:focus{top:0}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+  /* ---------- hero ---------- */
+  .hero{
+    background:
+      radial-gradient(circle at 88% -10%, rgba(242,183,5,.35) 0 130px, transparent 131px),
+      radial-gradient(circle at -6% 110%, rgba(228,87,29,.22) 0 150px, transparent 151px),
+      linear-gradient(150deg, var(--green-soft), var(--surface-2) 60%, var(--bg));
+    border-bottom:1px solid var(--line);
+    padding:34px 0 30px;
+  }
+  .badge{
+    display:inline-flex; align-items:center; gap:8px; background:var(--surface); border:1.5px solid var(--green);
+    color:var(--green-dark); font-weight:700; font-size:.92rem; padding:7px 14px; border-radius:999px;
+  }
+  .badge .dot{width:10px;height:10px;border-radius:50%;background:var(--orange);flex:none}
+  .hero h1{font-size:clamp(2.1rem,6.5vw,3.4rem); font-weight:800; letter-spacing:-.01em; margin:16px 0 10px}
+  .hero h1 .accent{color:var(--orange)}
+  .hero .lead{font-size:1.13rem; max-width:38em; color:var(--ink)}
+  .hero .lead strong{color:var(--green-dark)}
+  .notice{
+    margin-top:20px; background:var(--yellow-soft); border:1.5px dashed var(--yellow);
+    border-radius:var(--radius); padding:14px 18px; max-width:44em; font-weight:700;
+  }
+  .steps{display:grid; gap:12px; margin-top:24px; grid-template-columns:1fr}
+  @media(min-width:720px){ .steps{grid-template-columns:repeat(3,1fr)} }
+  .step{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:16px 18px; box-shadow:var(--shadow)}
+  .step .num{
+    display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:50%;
+    background:var(--green); color:#fff; font-family:"Archivo",sans-serif; font-weight:800; margin-bottom:8px;
+  }
+  @media (prefers-color-scheme: dark){ .step .num{color:#0d1f13} }
+  .step h2,.step h3{font-size:1.05rem; margin-bottom:4px}
+  .step p{color:var(--muted); font-size:.97rem}
+
+  section{padding:34px 0 6px}
+  .section-head h2{font-size:clamp(1.5rem,4vw,2rem); font-weight:800}
+  .section-head p{color:var(--muted); margin-top:6px; max-width:42em}
+
+  /* ---------- filters ---------- */
+  .filters{display:flex; flex-wrap:wrap; gap:10px; margin:20px 0 4px}
+  .filter-btn{
+    border:2px solid var(--line); background:var(--surface); color:var(--ink);
+    border-radius:999px; padding:10px 20px; font-weight:700; transition:background .15s,border-color .15s;
+  }
+  .filter-btn[aria-pressed="true"]{background:var(--green); border-color:var(--green); color:#fff}
+  @media (prefers-color-scheme: dark){ .filter-btn[aria-pressed="true"]{color:#0d1f13} }
+
+  /* ---------- stores ---------- */
+  .stores{display:grid; gap:16px; margin-top:18px; grid-template-columns:1fr}
+  @media(min-width:680px){ .stores{grid-template-columns:1fr 1fr} }
+  @media(min-width:980px){ .stores{grid-template-columns:repeat(3,1fr)} }
+  .store{
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+    padding:20px; box-shadow:var(--shadow); display:flex; flex-direction:column; gap:10px;
+  }
+  .store .tile{
+    width:64px;height:64px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:2rem;
+  }
+  .tile-lanches{background:var(--orange-soft)} .tile-padaria{background:var(--yellow-soft)}
+  .tile-sorvetes{background:var(--pink-soft)} .tile-mercado{background:var(--green-soft)}
+  .tile-farmacia{background:var(--blue-soft)}
+  .store h3{font-size:1.22rem}
+  .store .cat{font-weight:700; color:var(--green-dark); font-size:.93rem}
+  .store .desc{color:var(--muted); font-size:.97rem; flex:1}
+  .store .meta{display:flex; flex-wrap:wrap; gap:8px 16px; font-size:.94rem; color:var(--muted)}
+  .store .meta b{color:var(--ink)}
+  .btn{
+    border:0; border-radius:14px; padding:13px 22px; font-weight:700; font-size:1.02rem;
+    display:inline-flex; align-items:center; justify-content:center; gap:9px; text-decoration:none;
+    transition:filter .15s, background .15s;
+  }
+  .btn-primary{background:var(--green); color:#fff}
+  @media (prefers-color-scheme: dark){ .btn-primary{color:#0d1f13} }
+  .btn-primary:hover{filter:brightness(1.08)}
+  .btn-orange{background:var(--orange); color:#fff}
+  @media (prefers-color-scheme: dark){ .btn-orange{color:#2a1408} }
+  .btn-ghost{background:var(--surface); color:var(--green-dark); border:2px solid var(--green)}
+  .btn-block{width:100%}
+  .btn[disabled]{opacity:.55; cursor:not-allowed}
+
+  /* ---------- menu ---------- */
+  .panel{background:var(--surface); border:1px solid var(--line); border-radius:22px; box-shadow:var(--shadow); padding:22px; margin-top:18px}
+  .menu-head{display:flex; flex-wrap:wrap; align-items:flex-start; gap:14px; justify-content:space-between}
+  .menu-head h2{font-size:clamp(1.45rem,4vw,1.9rem)}
+  .menu-head .sub{color:var(--muted); margin-top:4px}
+  .warn{
+    margin-top:16px; background:var(--danger-soft); border:1.5px solid var(--danger);
+    border-radius:14px; padding:14px 16px;
+  }
+  .warn p{margin-bottom:10px}
+  .menu-list{list-style:none; margin:18px 0 0; padding:0; display:grid; gap:0}
+  .menu-item{
+    display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between;
+    padding:16px 2px; border-top:1px solid var(--line);
+  }
+  .menu-item .info{flex:1 1 220px; min-width:0}
+  .menu-item h3{font-size:1.08rem}
+  .menu-item .desc{color:var(--muted); font-size:.95rem; margin-top:2px}
+  .menu-item .price{font-weight:700; color:var(--green-dark); margin-top:4px; font-size:1.05rem}
+  .qty{display:flex; align-items:center; gap:6px}
+  .qty button{
+    width:48px; height:48px; border-radius:50%; border:2px solid var(--green);
+    background:var(--surface); color:var(--green-dark); font-size:1.4rem; font-weight:700; line-height:1;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .qty button.add{background:var(--green); color:#fff}
+  @media (prefers-color-scheme: dark){ .qty button.add{color:#0d1f13} }
+  .qty .count{min-width:2ch; text-align:center; font-weight:700; font-size:1.1rem}
+  .add-first{
+    border:2px solid var(--green); background:var(--green-soft); color:var(--green-dark);
+    border-radius:999px; padding:10px 22px; font-weight:700;
+  }
+
+  /* ---------- cart + checkout ---------- */
+  .cart-list{list-style:none; margin:14px 0 0; padding:0}
+  .cart-item{display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; padding:12px 2px; border-top:1px solid var(--line)}
+  .cart-item .name{flex:1 1 180px; font-weight:700}
+  .cart-item .name span{display:block; font-weight:400; color:var(--muted); font-size:.92rem}
+  .cart-item .line-total{font-weight:700; min-width:92px; text-align:right}
+  .totals{margin-top:16px; border-top:2px solid var(--line); padding-top:14px; display:grid; gap:6px}
+  .totals .row{display:flex; justify-content:space-between; gap:16px}
+  .totals .row.grand{font-size:1.22rem; font-weight:800; font-family:"Archivo",sans-serif}
+  .empty{color:var(--muted); padding:8px 0 2px}
+
+  form{margin-top:6px}
+  .field{margin-top:18px}
+  label.lbl, legend{font-weight:700; display:block; margin-bottom:7px; font-size:1.02rem}
+  .hint{color:var(--muted); font-size:.93rem; margin-top:5px}
+  input[type="text"], textarea, select{
+    width:100%; min-height:52px; padding:12px 14px; border:2px solid var(--line);
+    border-radius:12px; background:var(--bg); font-size:1.02rem;
+  }
+  textarea{min-height:84px; resize:vertical}
+  input[aria-invalid="true"], textarea[aria-invalid="true"]{border-color:var(--danger)}
+  fieldset{border:0; margin:20px 0 0; padding:0}
+  .radio-card{
+    display:flex; gap:12px; align-items:flex-start; border:2px solid var(--line); border-radius:14px;
+    padding:14px 16px; margin-top:10px; cursor:pointer; background:var(--bg); min-height:56px;
+  }
+  .radio-card:has(input:checked){border-color:var(--green); background:var(--green-soft)}
+  .radio-card:focus-within{outline:3px solid var(--focus); outline-offset:3px}
+  .radio-card input{width:26px; height:26px; margin-top:2px; accent-color:var(--green); flex:none}
+  .radio-card .t{font-weight:700}
+  .radio-card .d{color:var(--muted); font-size:.94rem}
+  .error-box{
+    margin-top:18px; background:var(--danger-soft); border:1.5px solid var(--danger);
+    border-radius:14px; padding:14px 18px;
+  }
+  .error-box h3{font-size:1.05rem; margin-bottom:6px}
+  .error-box ul{margin:0; padding-left:22px}
+  .error-box a{color:inherit; font-weight:700; display:inline-flex; align-items:center; padding:6px 0; min-height:48px}
+
+  /* ---------- message preview ---------- */
+  .preview{
+    margin-top:20px; background:var(--green-soft); border:1.5px solid var(--green);
+    border-radius:18px; padding:20px;
+  }
+  .preview h3{font-size:1.2rem; margin-bottom:4px}
+  .bubble{
+    background:var(--surface); border-radius:4px 16px 16px 16px; padding:16px 18px; margin-top:14px;
+    box-shadow:var(--shadow); white-space:pre-wrap; word-break:break-word; font-size:1rem;
+  }
+  .preview .actions{display:flex; flex-wrap:wrap; gap:12px; margin-top:16px}
+  .preview .note{margin-top:14px; color:var(--ink)}
+
+  /* ---------- commerce ---------- */
+  .commerce{background:var(--surface-2); border-top:1px solid var(--line); border-bottom:1px solid var(--line); margin-top:44px; padding:38px 0 42px}
+  .cards{display:grid; gap:16px; margin-top:22px; grid-template-columns:1fr}
+  @media(min-width:760px){ .cards{grid-template-columns:repeat(3,1fr)} }
+  .card{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:20px; box-shadow:var(--shadow)}
+  .card .icon{font-size:1.9rem; display:block; margin-bottom:8px}
+  .card h3{font-size:1.12rem; margin-bottom:6px}
+  .card p{color:var(--muted); font-size:.97rem}
+  .pilot{margin-top:22px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:20px 22px}
+  .pilot h3{font-size:1.12rem; margin-bottom:10px}
+  .pilot ol{margin:0; padding-left:24px; display:grid; gap:8px}
+  footer{padding:30px 0 40px; color:var(--muted); font-size:.95rem}
+
+  /* ---------- sticky cart bar ---------- */
+  .cartbar{
+    position:fixed; left:0; right:0; bottom:0; z-index:50;
+    padding:12px 16px calc(12px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    background:color-mix(in srgb, var(--surface) 92%, transparent);
+    backdrop-filter:blur(8px); border-top:1px solid var(--line);
+  }
+  .cartbar-inner{max-width:1060px; margin:0 auto; display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px}
+  .cartbar .btn{flex:1 1 230px}
+  .cartbar .sum{flex:1 1 150px; min-width:0}
+  .cartbar .sum b{display:block; font-family:"Archivo",sans-serif; font-size:1.12rem; white-space:nowrap}
+  .cartbar .sum span{color:var(--muted); font-size:.92rem}
+  [hidden]{display:none!important}
+
+  dialog{
+    border:1px solid var(--line); border-radius:20px; background:var(--surface); color:var(--ink);
+    padding:24px; max-width:min(440px, calc(100vw - 36px)); box-shadow:var(--shadow);
+  }
+  dialog::backdrop{background:rgba(10,20,14,.55)}
+  dialog h2{font-size:1.3rem; margin-bottom:8px}
+  dialog .actions{display:flex; flex-wrap:wrap; gap:12px; margin-top:20px}
+
+  /* ---------- montar lanche / adicionais ---------- */
+  .montar{
+    margin-top:18px; background:var(--orange-soft); border:1.5px solid var(--orange);
+    border-radius:18px; padding:20px;
+  }
+  .montar h3{font-size:1.25rem}
+  .montar .base{color:var(--muted); margin-top:4px}
+  .check-card{
+    display:flex; gap:12px; align-items:center; border:2px solid var(--line); border-radius:14px;
+    padding:13px 16px; margin-top:10px; cursor:pointer; background:var(--surface); min-height:56px;
+  }
+  .check-card:has(input:checked){border-color:var(--orange); background:var(--surface)}
+  .check-card:focus-within{outline:3px solid var(--focus); outline-offset:3px}
+  .check-card input{width:26px; height:26px; accent-color:var(--orange); flex:none}
+  .check-card .t{font-weight:700; flex:1}
+  .check-card .p{font-weight:700; color:var(--green-dark); white-space:nowrap}
+  .montar .actions{display:flex; flex-wrap:wrap; gap:12px; margin-top:18px}
+  .in-cart{font-weight:700; color:var(--green-dark); font-size:.94rem; margin-top:4px}
+
+  /* ---------- painel da loja ---------- */
+  .orders{display:grid; gap:16px; margin-top:18px; grid-template-columns:1fr}
+  @media(min-width:760px){ .orders{grid-template-columns:1fr 1fr} }
+  .order-card{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:20px; box-shadow:var(--shadow); display:flex; flex-direction:column; gap:8px}
+  .order-card .top{display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between}
+  .order-card h3{font-size:1.1rem}
+  .status{font-weight:800; font-size:.88rem; padding:5px 12px; border-radius:999px; border:1.5px solid currentColor}
+  .status-novo{color:var(--orange); background:var(--orange-soft)}
+  .status-preparo{color:var(--blue); background:var(--blue-soft)}
+  .status-saiu{color:var(--purple); background:var(--purple-soft)}
+  .status-entregue{color:var(--green-dark); background:var(--green-soft)}
+  .order-card ul{margin:2px 0; padding-left:22px; color:var(--muted)}
+  .order-card .meta{color:var(--muted); font-size:.95rem}
+  .order-card .meta b{color:var(--ink)}
+  .order-card .btn{margin-top:auto}
+  .panel-note{margin-top:16px; background:var(--yellow-soft); border:1.5px dashed var(--yellow); border-radius:14px; padding:13px 16px; font-weight:700}
+
+  /* ---------- navegação principal ---------- */
+  .mainnav{background:var(--surface); border-bottom:1px solid var(--line)}
+  .mainnav .wrap{display:flex; flex-wrap:wrap; gap:10px; padding-top:14px; padding-bottom:14px}
+  .mainnav a{
+    display:inline-flex; align-items:center; min-height:52px; padding:11px 20px;
+    border:2px solid var(--green); border-radius:999px; color:var(--green-dark);
+    font-weight:700; text-decoration:none; background:var(--surface);
+  }
+  .mainnav a:hover{background:var(--green-soft)}
+
+  /* ---------- quantidade com texto visível ---------- */
+  .qty{flex-wrap:wrap}
+  .qty button{
+    width:auto; height:auto; min-height:52px; border-radius:999px; padding:11px 20px;
+    font-size:1rem; font-weight:700;
+  }
+  .qty .count{min-width:auto; font-size:1rem; padding:0 4px}
+
+  /* ---------- painel: resumo, filtros e simulador ---------- */
+  .panel-tools{display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-top:18px}
+  .panel-summary{
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+    padding:16px 20px; box-shadow:var(--shadow); font-weight:700; flex:1 1 280px;
+  }
+  .simulator{margin-top:22px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:20px 22px; box-shadow:var(--shadow)}
+  .simulator h3{font-size:1.2rem; margin-bottom:6px}
+  .sim-grid{display:grid; gap:16px; grid-template-columns:1fr; margin-top:8px}
+  @media(min-width:720px){ .sim-grid{grid-template-columns:1fr 1fr} }
+  .sim-result{margin-top:18px; background:var(--green-soft); border:1.5px solid var(--green); border-radius:14px; padding:16px 18px}
+  .sim-result p{margin-top:6px}
+  input[type="number"]{
+    width:100%; min-height:52px; padding:12px 14px; border:2px solid var(--line);
+    border-radius:12px; background:var(--bg); font-size:1.02rem;
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#lojas">Pular para as lojas</a>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="badge"><span class="dot" aria-hidden="true"></span> Protótipo para apresentação em Ouro Preto do Oeste, Rondônia</p>
+    <h1>Delivery <span class="accent">da Cidade</span></h1>
+    <p class="lead">Um cardápio digital dos comércios de <strong>Ouro Preto do Oeste, Rondônia</strong>: o cliente monta o pedido pelo link, e ele chega <strong>organizado no WhatsApp da loja</strong> — sem o comércio pagar porcentagem alta por pedido.</p>
+    <p class="notice">Protótipo para apresentação — todas as lojas, produtos, preços e taxas abaixo são exemplos fictícios, criados só para demonstrar a ideia. Nenhuma loja real de Ouro Preto do Oeste está cadastrada ainda.</p>
+
+    <div class="steps" aria-label="Como funciona em três passos">
+      <div class="step">
+        <span class="num" aria-hidden="true">1</span>
+        <h2>Escolha a loja</h2>
+        <p>Hamburguerias e lanchonetes, padarias, sorveterias, mercadinhos e mercados e farmácias de Ouro Preto do Oeste, tudo num link só.</p>
+      </div>
+      <div class="step">
+        <span class="num" aria-hidden="true">2</span>
+        <h2>Monte o pedido</h2>
+        <p>Produtos, quantidades, endereço e forma de pagamento, com o total calculado na hora.</p>
+      </div>
+      <div class="step">
+        <span class="num" aria-hidden="true">3</span>
+        <h2>Chega no WhatsApp</h2>
+        <p>O pedido cai prontinho no WhatsApp da empresa. Se for Pix ou cartão, a loja envia o link de pagamento.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="mainnav" aria-label="Navegação principal do protótipo">
+  <div class="wrap">
+    <a href="#lojas" aria-label="Ir para a parte de pedir: lojas e cardápios de Ouro Preto do Oeste">Pedir: lojas e cardápios</a>
+    <a href="#painel" aria-label="Ir para a demonstração do painel da loja">Painel da loja</a>
+    <a href="#comercio" aria-label="Ir para a parte que explica como funcionaria para o comércio">Para o comércio</a>
+  </div>
+</nav>
+
+<main class="wrap">
+  <!-- Lojas -->
+  <section id="lojas" aria-labelledby="lojas-titulo">
+    <div class="section-head">
+      <h2 id="lojas-titulo">Lojas de Ouro Preto do Oeste</h2>
+      <p>Toque em uma loja para ver o cardápio e fazer um pedido de teste. Todas as lojas abaixo são exemplos fictícios das categorias pensadas para a cidade: hamburguerias e lanchonetes, padarias, sorveterias, mercadinhos e mercados e farmácias.</p>
+    </div>
+
+    <div class="filters" role="group" aria-label="Filtrar lojas por categoria">
+      <button type="button" class="filter-btn" data-filter="todas" aria-pressed="true" aria-label="Filtrar lojas: mostrar todas as lojas de exemplo">Todas as lojas</button>
+      <button type="button" class="filter-btn" data-filter="lanches" aria-pressed="false" aria-label="Filtrar lojas: mostrar só hamburguerias e lanchonetes">Hamburguerias e lanchonetes</button>
+      <button type="button" class="filter-btn" data-filter="padaria" aria-pressed="false" aria-label="Filtrar lojas: mostrar só padarias">Padarias</button>
+      <button type="button" class="filter-btn" data-filter="sorvetes" aria-pressed="false" aria-label="Filtrar lojas: mostrar só sorveterias">Sorveterias</button>
+      <button type="button" class="filter-btn" data-filter="mercado" aria-pressed="false" aria-label="Filtrar lojas: mostrar só mercadinhos e mercados">Mercadinhos e mercados</button>
+      <button type="button" class="filter-btn" data-filter="farmacia" aria-pressed="false" aria-label="Filtrar lojas: mostrar só farmácias">Farmácias</button>
+    </div>
+
+    <div class="stores" id="stores"></div>
+  </section>
+
+  <!-- Cardápio -->
+  <section id="cardapio" aria-labelledby="cardapio-titulo" hidden>
+    <div class="panel">
+      <div class="menu-head">
+        <div>
+          <h2 id="cardapio-titulo" tabindex="-1"></h2>
+          <p class="sub" id="cardapio-sub"></p>
+        </div>
+        <button type="button" class="btn btn-ghost" id="voltar-lojas" aria-label="Voltar para a lista de lojas de Ouro Preto do Oeste">Voltar para as lojas</button>
+      </div>
+      <div class="warn" id="troca-aviso" hidden>
+        <p id="troca-texto"></p>
+        <button type="button" class="btn btn-orange" id="troca-limpar" aria-label="Limpar o carrinho atual para poder pedir desta loja">Limpar o carrinho e pedir desta loja</button>
+      </div>
+      <div class="montar" id="montar" hidden>
+        <h3 id="montar-titulo" tabindex="-1"></h3>
+        <p class="base" id="montar-base"></p>
+        <fieldset>
+          <legend>Recheios e adicionais <span style="font-weight:400;color:var(--muted)">(opcional, valores de teste)</span></legend>
+          <div id="montar-extras"></div>
+        </fieldset>
+        <div class="actions">
+          <button type="button" class="btn btn-orange" id="montar-adicionar" aria-label="Adicionar o lanche montado ao carrinho">Adicionar o lanche montado ao carrinho</button>
+          <button type="button" class="btn btn-ghost" id="montar-cancelar" aria-label="Cancelar a montagem do lanche sem adicionar nada ao carrinho">Cancelar a montagem</button>
+        </div>
+      </div>
+      <ul class="menu-list" id="menu-list"></ul>
+    </div>
+  </section>
+
+  <!-- Carrinho e finalização -->
+  <section id="pedido" aria-labelledby="pedido-titulo">
+    <div class="section-head">
+      <h2 id="pedido-titulo">Seu pedido</h2>
+      <p>Confira os itens, preencha seus dados e gere a mensagem que chegaria no WhatsApp da loja.</p>
+    </div>
+
+    <div class="panel" aria-labelledby="carrinho-titulo">
+      <h3 id="carrinho-titulo" style="font-size:1.25rem">Carrinho</h3>
+      <p class="empty" id="carrinho-vazio">Seu carrinho está vazio. Escolha uma loja acima e adicione produtos do cardápio.</p>
+      <div id="carrinho-conteudo" hidden>
+        <p id="carrinho-loja" style="margin-top:6px"></p>
+        <ul class="cart-list" id="cart-list"></ul>
+        <div class="totals" aria-label="Resumo dos valores">
+          <div class="row"><span>Subtotal</span><span id="subtotal">R$ 0,00</span></div>
+          <div class="row"><span id="taxa-label">Taxa de entrega</span><span id="taxa">R$ 0,00</span></div>
+          <div class="row grand"><span>Total</span><span id="total">R$ 0,00</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3 style="font-size:1.25rem">Dados da entrega</h3>
+      <form id="checkout" novalidate>
+        <div class="error-box" id="erros" hidden tabindex="-1" role="alert">
+          <h3>Falta preencher algumas coisas:</h3>
+          <ul id="erros-lista"></ul>
+        </div>
+
+        <div class="field">
+          <label class="lbl" for="nome">Seu nome</label>
+          <input type="text" id="nome" name="nome" autocomplete="name" placeholder="Exemplo: Maria Silva">
+        </div>
+
+        <div class="field">
+          <label class="lbl" for="endereco">Endereço de entrega</label>
+          <input type="text" id="endereco" name="endereco" autocomplete="street-address" placeholder="Rua, número e complemento">
+        </div>
+
+        <div class="field">
+          <label class="lbl" for="bairro">Bairro</label>
+          <input type="text" id="bairro" name="bairro" placeholder="Exemplo: bairro de Ouro Preto do Oeste">
+        </div>
+
+        <div class="field">
+          <label class="lbl" for="obs">Observação <span style="font-weight:400;color:var(--muted)">(opcional)</span></label>
+          <textarea id="obs" name="obs" placeholder="Exemplo: sem cebola, ponto de referência, portão azul…"></textarea>
+        </div>
+
+        <fieldset>
+          <legend>Como você quer receber o pedido?</legend>
+          <label class="radio-card" for="recebimento-entrega">
+            <input type="radio" id="recebimento-entrega" name="recebimento" value="Entrega" checked
+              aria-label="Como você quer receber o pedido: entrega no endereço, com taxa de entrega. O pedido vai até o endereço informado.">
+            <span><span class="t">Entrega no endereço (com taxa de entrega)</span><br><span class="d">O pedido vai até o endereço informado, com a taxa de entrega da loja.</span></span>
+          </label>
+          <label class="radio-card" for="recebimento-retirada">
+            <input type="radio" id="recebimento-retirada" name="recebimento" value="Retirada na loja"
+              aria-label="Como você quer receber o pedido: retirada na loja, sem taxa de entrega. Você busca o pedido no balcão da loja.">
+            <span><span class="t">Retirada na loja (sem taxa de entrega)</span><br><span class="d">Você busca no balcão e não paga taxa de entrega.</span></span>
+          </label>
+        </fieldset>
+
+        <div class="field">
+          <label class="lbl" for="horario">Horário de entrega ou retirada <span style="font-weight:400;color:var(--muted)">(horários de exemplo)</span></label>
+          <select id="horario" name="horario" aria-describedby="horario-dica"
+            aria-label="Horário de entrega ou retirada do pedido, horários de exemplo">
+            <option value="O quanto antes">O quanto antes</option>
+            <option value="Hoje às 18:30">Hoje às 18:30</option>
+            <option value="Hoje às 19:00">Hoje às 19:00</option>
+            <option value="Hoje às 19:30">Hoje às 19:30</option>
+            <option value="Hoje às 20:00">Hoje às 20:00</option>
+            <option value="Hoje às 20:30">Hoje às 20:30</option>
+          </select>
+          <p class="hint" id="horario-dica">Na versão real, os horários viriam do funcionamento de cada loja.</p>
+        </div>
+
+        <fieldset>
+          <legend>Forma de pagamento</legend>
+          <label class="radio-card" for="pagamento-pix">
+            <input type="radio" id="pagamento-pix" name="pagamento" value="Pix"
+              aria-label="Forma de pagamento: Pix. A loja envia a chave ou o link de pagamento pelo WhatsApp.">
+            <span><span class="t">Pix</span><br><span class="d">A loja envia a chave ou o link de pagamento pelo WhatsApp.</span></span>
+          </label>
+          <label class="radio-card" for="pagamento-cartao">
+            <input type="radio" id="pagamento-cartao" name="pagamento" value="Cartão pelo link da loja"
+              aria-label="Forma de pagamento: cartão pelo link da loja. A loja envia um link seguro para pagar com cartão.">
+            <span><span class="t">Cartão pelo link da loja</span><br><span class="d">A loja envia um link seguro para pagar com cartão.</span></span>
+          </label>
+          <label class="radio-card" for="pagamento-dinheiro">
+            <input type="radio" id="pagamento-dinheiro" name="pagamento" value="Dinheiro na entrega"
+              aria-label="Forma de pagamento: dinheiro na entrega. Você paga ao entregador e pode avisar se precisa de troco.">
+            <span><span class="t">Dinheiro na entrega</span><br><span class="d">Você paga ao entregador. Avise se precisa de troco.</span></span>
+          </label>
+        </fieldset>
+
+        <div class="field" id="troco-field" hidden>
+          <label class="lbl" for="troco">Troco para quanto? <span style="font-weight:400;color:var(--muted)">(opcional)</span></label>
+          <input type="text" id="troco" name="troco" inputmode="decimal" placeholder="Exemplo: 50">
+        </div>
+
+        <div class="field" style="margin-top:26px">
+          <button type="submit" class="btn btn-orange btn-block" id="gerar" aria-label="Gerar a mensagem do pedido para o WhatsApp da loja">Gerar mensagem do pedido</button>
+          <p class="hint">Ao gerar, você vê a prévia da mensagem, pode copiar o texto e pode abrir o WhatsApp do Junior com o pedido já preenchido para confirmar o envio. É uma demonstração: nenhuma cobrança real é feita.</p>
+        </div>
+      </form>
+
+      <div class="preview" id="preview" hidden>
+        <h3 id="preview-titulo" tabindex="-1">Mensagem pronta para o WhatsApp da loja</h3>
+        <p>É assim que o pedido chegaria para o comércio, organizado e com o total calculado:</p>
+        <div class="bubble" id="mensagem" aria-label="Texto da mensagem do pedido"></div>
+        <div class="actions">
+          <a class="btn btn-orange" id="enviar-whatsapp" href="#" target="_blank" rel="noopener"
+             aria-label="Enviar pedido para o WhatsApp do Junior: abre o WhatsApp com a mensagem do pedido pronta para você confirmar o envio">Enviar pedido para o WhatsApp do Junior</a>
+          <button type="button" class="btn btn-primary" id="copiar" aria-label="Copiar o texto da mensagem do pedido">Copiar mensagem do pedido</button>
+          <button type="button" class="btn btn-ghost" id="novo-pedido" aria-label="Limpar tudo e fazer outro pedido de teste">Fazer outro pedido de teste</button>
+        </div>
+        <p class="note" id="preview-note"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Painel da loja -->
+  <section id="painel" aria-labelledby="painel-titulo">
+    <div class="section-head">
+      <h2 id="painel-titulo">Painel da loja <span style="font-size:.62em;color:var(--muted)">(demonstração)</span></h2>
+      <p>É assim que a empresa acompanharia os pedidos: quem pediu, o que pediu, como vai pagar e em que etapa o pedido está. Toque em “Avançar status” para testar.</p>
+    </div>
+    <p class="panel-note">Pedidos, clientes e horários abaixo são fictícios, só para demonstração. Nada é enviado de verdade.</p>
+    <div class="panel-tools">
+      <p class="panel-summary" id="painel-resumo" aria-live="polite">Resumo dos pedidos da demonstração.</p>
+      <button type="button" class="btn btn-ghost" id="painel-loja-toggle" aria-pressed="true" aria-label="Loja aberta para pedidos nesta demonstração. Ativar para pausar os pedidos.">Loja aberta para pedidos (demonstração)</button>
+    </div>
+    <div class="filters" role="group" aria-label="Filtrar pedidos do painel por status">
+      <button type="button" class="filter-btn painel-filter" data-status-filter="todos" aria-pressed="true" aria-label="Filtrar pedidos do painel: mostrar pedidos de todos os status">Todos os pedidos</button>
+      <button type="button" class="filter-btn painel-filter" data-status-filter="novo" aria-pressed="false" aria-label="Filtrar pedidos do painel: mostrar só pedidos novos">Pedidos novos</button>
+      <button type="button" class="filter-btn painel-filter" data-status-filter="preparo" aria-pressed="false" aria-label="Filtrar pedidos do painel: mostrar só pedidos em preparo">Em preparo</button>
+      <button type="button" class="filter-btn painel-filter" data-status-filter="saiu" aria-pressed="false" aria-label="Filtrar pedidos do painel: mostrar só pedidos que saíram para entrega">Saiu para entrega</button>
+      <button type="button" class="filter-btn painel-filter" data-status-filter="entregue" aria-pressed="false" aria-label="Filtrar pedidos do painel: mostrar só pedidos entregues">Entregues</button>
+    </div>
+    <div class="orders" id="orders"></div>
+  </section>
+</main>
+
+<!-- Para o comércio -->
+<div class="commerce" id="comercio">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Como funcionaria para o comércio de Ouro Preto do Oeste</h2>
+      <p>A ideia é ajudar quem vende na cidade, não pesar no bolso de quem vende nem de quem compra.</p>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <span class="icon" aria-hidden="true">🤝</span>
+        <h3>Taxa justa, sem surpresa</h3>
+        <p>Em vez de porcentagem alta em cima de cada pedido, uma mensalidade fixa e acessível por loja. O comércio sabe quanto paga e fica com o lucro da venda.</p>
+      </div>
+      <div class="card">
+        <span class="icon" aria-hidden="true">💬</span>
+        <h3>Pedido organizado no WhatsApp</h3>
+        <p>Nada de anotar pedido confuso em conversa solta: chega tudo prontinho, com itens, endereço, total e forma de pagamento. A loja só confirma e envia o link, se for Pix ou cartão.</p>
+      </div>
+      <div class="card">
+        <span class="icon" aria-hidden="true">🔗</span>
+        <h3>Sem instalar aplicativo</h3>
+        <p>Funciona por link e QR code, direto no navegador do celular. O cliente pode salvar o atalho na tela inicial, se quiser.</p>
+      </div>
+    </div>
+    <div class="pilot">
+      <h3>Começo pé no chão</h3>
+      <ol>
+        <li>Começar com uma loja piloto para testar o fluxo de verdade, do pedido à entrega.</li>
+        <li>Convidar poucos comércios conhecidos de Ouro Preto do Oeste: padarias, sorveterias, mercadinhos e mercados e uma farmácia, além da hamburgueria ou lanchonete piloto.</li>
+        <li>De cada loja, só precisamos de produtos, preços, fotos, horário, bairros atendidos, taxa de entrega e o WhatsApp de pedidos.</li>
+        <li>Se a cidade abraçar a ideia, aí sim crescer: mais lojas, entregadores e, no futuro, um aplicativo completo.</li>
+      </ol>
+    </div>
+
+    <div class="simulator" aria-labelledby="simulador-titulo">
+      <h3 id="simulador-titulo">Simulador: mensalidade fixa ou porcentagem por pedido?</h3>
+      <p>Compare os dois jeitos de cobrar da loja. Todos os valores são exemplos fictícios para a conversa — ajuste os números e toque em calcular.</p>
+      <div class="sim-grid">
+        <div class="field">
+          <label class="lbl" for="sim-pedidos">Pedidos por mês (exemplo)</label>
+          <input type="number" id="sim-pedidos" name="sim-pedidos" min="1" step="1" value="300" inputmode="numeric">
+        </div>
+        <div class="field">
+          <label class="lbl" for="sim-ticket">Valor médio de cada pedido, em reais (exemplo)</label>
+          <input type="number" id="sim-ticket" name="sim-ticket" min="1" step="1" value="45" inputmode="decimal">
+        </div>
+        <div class="field">
+          <label class="lbl" for="sim-percentual">Porcentagem cobrada por pedido, em por cento (exemplo)</label>
+          <input type="number" id="sim-percentual" name="sim-percentual" min="0" step="1" value="18" inputmode="decimal">
+        </div>
+        <div class="field">
+          <label class="lbl" for="sim-mensalidade">Mensalidade fixa da loja, em reais (exemplo)</label>
+          <input type="number" id="sim-mensalidade" name="sim-mensalidade" min="0" step="1" value="149" inputmode="decimal">
+        </div>
+      </div>
+      <div class="field">
+        <button type="button" class="btn btn-primary" id="sim-calcular" aria-label="Calcular a comparação entre mensalidade fixa e porcentagem por pedido">Calcular a comparação</button>
+      </div>
+      <div class="sim-result" id="sim-resultado" aria-live="polite">
+        <p>Toque em “Calcular a comparação” para ver o resultado com os valores de exemplo.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p>Delivery da Cidade, Ouro Preto do Oeste, Rondônia — protótipo para apresentação. Lojas, produtos, preços e taxas são exemplos fictícios; a mensagem só é enviada se a pessoa confirmar no WhatsApp, nenhuma cobrança real é feita e nenhum dado fica salvo.</p>
+  </div>
+</footer>
+
+<div class="cartbar" id="cartbar" hidden>
+  <div class="cartbar-inner">
+    <div class="sum">
+      <b id="cartbar-total">R$ 0,00</b>
+      <span id="cartbar-info"></span>
+    </div>
+    <button type="button" class="btn btn-primary" id="cartbar-btn" aria-label="Revisar o pedido e preencher os dados da entrega">Revisar pedido</button>
+  </div>
+</div>
+
+<dialog id="dialog-troca" aria-labelledby="dialog-titulo">
+  <h2 id="dialog-titulo">Trocar de loja?</h2>
+  <p id="dialog-texto"></p>
+  <div class="actions">
+    <button type="button" class="btn btn-orange" id="dialog-confirmar" aria-label="Limpar o carrinho atual e adicionar o item da outra loja">Limpar o carrinho e adicionar</button>
+    <button type="button" class="btn btn-ghost" id="dialog-cancelar" aria-label="Cancelar a troca de loja e manter o carrinho como está">Cancelar e manter o carrinho</button>
+  </div>
+</dialog>
+
+<p class="sr-only" role="status" aria-live="polite" id="live"></p>
+
+<script>
+(function(){
+  "use strict";
+
+  var LOJAS = [
+    { id:"hamburgueria", nome:"Hamburgueria da Praça", categoria:"lanches", categoriaNome:"Lanches",
+      icone:"🍔", desc:"Lanches artesanais, batata crocante e aquele molho da casa. Loja de exemplo.",
+      tempo:"30 a 45 min", taxa:5.00,
+      itens:[
+        {id:"hamburguer", nome:"Hambúrguer simples", desc:"Pão brioche, hambúrguer 120 g, queijo, alface, tomate e molho da casa. Monte com adicionais.", preco:18.00, montar:true},
+        {id:"cachorro", nome:"Cachorro-quente completo", desc:"Pão macio, salsicha, molho de tomate, milho, ervilha, batata palha e maionese. Monte com adicionais.", preco:16.00, montar:true},
+        {id:"xtudo", nome:"X-tudo", desc:"Hambúrguer 150 g, bacon, ovo, presunto, queijo, alface, tomate e molho especial. Monte com adicionais.", preco:34.90, montar:true},
+        {id:"batata", nome:"Batata frita média", desc:"Porção média, sequinha, com sal e páprica.", preco:14.00},
+        {id:"refri", nome:"Refrigerante lata 350 ml", desc:"Gelado, sabores variados.", preco:6.00},
+        {id:"onion", nome:"Anéis de cebola empanados", desc:"Porção crocante com molho da casa.", preco:16.00},
+        {id:"sucoh", nome:"Suco natural 500 ml", desc:"Laranja, maracujá ou acerola, feito na hora.", preco:12.00}
+      ]},
+    { id:"padaria", nome:"Padaria Pão Quentinho", categoria:"padaria", categoriaNome:"Padaria",
+      icone:"🥖", desc:"Pão saindo do forno, bolos caseiros e café passado na hora. Loja de exemplo.",
+      tempo:"20 a 35 min", taxa:4.00,
+      itens:[
+        {id:"pao", nome:"Pão francês — pacote com 10", desc:"Assado no dia, casquinha crocante.", preco:12.00},
+        {id:"paoqueijo", nome:"Pão de queijo — 6 unidades", desc:"Receita mineira, bem queijudo.", preco:15.00},
+        {id:"bolo", nome:"Bolo de cenoura com chocolate", desc:"Bolo inteiro, cobertura de chocolate.", preco:28.00},
+        {id:"cafe", nome:"Café coado 500 ml", desc:"Garrafa térmica de meio litro, adoçado ou puro.", preco:10.00},
+        {id:"salgado", nome:"Salgado assado de frango", desc:"Esfiha ou enroladinho, assado no dia.", preco:8.00},
+        {id:"rosca", nome:"Rosca doce com coco", desc:"Rosca macia para o café da tarde.", preco:14.00}
+      ]},
+    { id:"sorveteria", nome:"Sorveteria Sabor da Serra", categoria:"sorvetes", categoriaNome:"Sorvetes",
+      icone:"🍦", desc:"Sorvetes artesanais, açaí e milk-shake para refrescar o dia. Loja de exemplo.",
+      tempo:"25 a 40 min", taxa:5.00,
+      itens:[
+        {id:"casquinha", nome:"Casquinha com 2 bolas", desc:"Dois sabores à escolha, na casquinha crocante.", preco:14.00},
+        {id:"acai", nome:"Açaí 500 ml", desc:"Com banana, granola e leite ninho.", preco:22.00},
+        {id:"milkshake", nome:"Milk-shake 400 ml", desc:"Chocolate, morango ou Ovomaltine.", preco:18.00},
+        {id:"picole", nome:"Picolé artesanal", desc:"Frutas da estação, feito na casa.", preco:8.00},
+        {id:"bananasplit", nome:"Banana split", desc:"Três bolas de sorvete, banana, calda e chantilly.", preco:24.00},
+        {id:"pote", nome:"Pote de sorvete 1 litro", desc:"Para levar para casa, sabores variados.", preco:32.00}
+      ]},
+    { id:"mercadinho", nome:"Mercadinho Bairro Bom", categoria:"mercado", categoriaNome:"Mercado",
+      icone:"🛒", desc:"O básico do dia a dia sem sair de casa: mercearia, hortifruti e limpeza. Loja de exemplo.",
+      tempo:"35 a 55 min", taxa:6.00,
+      itens:[
+        {id:"leite", nome:"Leite integral 1 litro", desc:"Caixa de 1 litro.", preco:6.50},
+        {id:"arroz", nome:"Arroz branco 5 kg", desc:"Pacote de 5 quilos, tipo 1.", preco:24.90},
+        {id:"banana", nome:"Banana prata — 1 kg", desc:"Selecionada, no ponto de comer.", preco:7.90},
+        {id:"ovos", nome:"Ovos — dúzia", desc:"Cartela com 12 ovos brancos.", preco:14.90},
+        {id:"feijao", nome:"Feijão carioca 1 kg", desc:"Pacote de 1 quilo.", preco:9.90},
+        {id:"cafepacote", nome:"Café torrado e moído 500 g", desc:"Pacote de meio quilo.", preco:18.90}
+      ]},
+    { id:"farmacia", nome:"Farmácia Vida e Saúde", categoria:"farmacia", categoriaNome:"Farmácia",
+      icone:"💊", desc:"Cuidados pessoais e itens de saúde entregues com discrição. Loja de exemplo.",
+      tempo:"25 a 40 min", taxa:4.00,
+      itens:[
+        {id:"protetor", nome:"Protetor solar FPS 50", desc:"Frasco de 120 ml, toque seco.", preco:39.90},
+        {id:"vitamina", nome:"Vitamina C efervescente", desc:"Tubo com 20 comprimidos.", preco:24.90},
+        {id:"termometro", nome:"Termômetro digital", desc:"Medição rápida, com alarme sonoro.", preco:19.90},
+        {id:"alcool", nome:"Álcool em gel 500 ml", desc:"Antisséptico 70%, com válvula pump.", preco:9.90},
+        {id:"shampoo", nome:"Shampoo 350 ml", desc:"Para todos os tipos de cabelo.", preco:16.90},
+        {id:"curativo", nome:"Curativo adesivo — caixa com 20", desc:"Caixa com 20 unidades.", preco:8.90}
+      ]},
+    { id:"lanchonete", nome:"Lanchonete Sabor Caseiro", categoria:"lanches", categoriaNome:"Lanchonete",
+      icone:"🥪", desc:"X-salada, pastel frito na hora e suco natural. Loja de exemplo de Ouro Preto do Oeste.",
+      tempo:"25 a 40 min", taxa:5.00,
+      itens:[
+        {id:"xsalada", nome:"X-salada", desc:"Hambúrguer, queijo, alface, tomate, milho e maionese caseira. Monte com adicionais.", preco:22.00, montar:true},
+        {id:"pastel", nome:"Pastel de carne", desc:"Massa crocante frita na hora, recheio de carne moída temperada.", preco:12.00},
+        {id:"pastelqueijo", nome:"Pastel de queijo", desc:"Queijo mussarela derretendo, frito na hora.", preco:12.00},
+        {id:"sucosabor", nome:"Suco natural 500 ml", desc:"Laranja, abacaxi com hortelã ou maracujá.", preco:11.00},
+        {id:"vitaminafrutas", nome:"Vitamina de frutas 500 ml", desc:"Banana, mamão, maçã e leite.", preco:14.00}
+      ]},
+    { id:"padaria2", nome:"Padaria Trigo Dourado", categoria:"padaria", categoriaNome:"Padaria",
+      icone:"🍞", desc:"Pães, bolos de festa sob encomenda e salgados para o lanche. Loja de exemplo de Ouro Preto do Oeste.",
+      tempo:"20 a 35 min", taxa:4.00,
+      itens:[
+        {id:"paoforma", nome:"Pão de forma caseiro", desc:"Forma grande, fatiado, macio.", preco:11.00},
+        {id:"croissant", nome:"Croissant de presunto e queijo", desc:"Massa folhada assada no dia.", preco:10.00},
+        {id:"bolofesta", nome:"Bolo de festa 1 kg sob encomenda", desc:"Recheio à escolha, encomendar com um dia de antecedência.", preco:65.00},
+        {id:"biscoito", nome:"Biscoito de polvilho — pacote", desc:"Pacote crocante de 200 g.", preco:9.00},
+        {id:"leitepadaria", nome:"Leite integral 1 litro", desc:"Caixa de 1 litro para acompanhar o pão.", preco:6.50}
+      ]},
+    { id:"sorveteria2", nome:"Sorveteria Gelato do Bairro", categoria:"sorvetes", categoriaNome:"Sorveteria",
+      icone:"🍨", desc:"Gelatos, casquinhas recheadas e açaí no copo. Loja de exemplo de Ouro Preto do Oeste.",
+      tempo:"25 a 40 min", taxa:5.00,
+      itens:[
+        {id:"gelato", nome:"Gelato no copinho — 2 bolas", desc:"Dois sabores de gelato artesanal.", preco:16.00},
+        {id:"casquinharecheada", nome:"Casquinha recheada de chocolate", desc:"Casquinha crocante com recheio de chocolate.", preco:13.00},
+        {id:"acaicopo", nome:"Açaí no copo 400 ml", desc:"Com leite condensado, granola e morango.", preco:20.00},
+        {id:"sundae", nome:"Sundae de chocolate", desc:"Sorvete de creme com calda quente e castanhas.", preco:17.00}
+      ]},
+    { id:"mercado2", nome:"Mercado Preço Bom", categoria:"mercado", categoriaNome:"Mercado",
+      icone:"🧺", desc:"Mercearia completa, açougue e hortifruti com entrega no bairro. Loja de exemplo de Ouro Preto do Oeste.",
+      tempo:"40 a 60 min", taxa:7.00,
+      itens:[
+        {id:"acucar", nome:"Açúcar cristal 5 kg", desc:"Pacote de 5 quilos.", preco:19.90},
+        {id:"oleo", nome:"Óleo de soja 900 ml", desc:"Garrafa de 900 ml.", preco:8.90},
+        {id:"frango", nome:"Frango inteiro congelado — cerca de 2 kg", desc:"Peça inteira congelada.", preco:34.90},
+        {id:"tomate", nome:"Tomate — 1 kg", desc:"Selecionado, para salada e molho.", preco:9.90},
+        {id:"detergente", nome:"Detergente líquido 500 ml", desc:"Para louças, frasco de 500 ml.", preco:3.50}
+      ]},
+    { id:"farmacia2", nome:"Farmácia Bem-Estar", categoria:"farmacia", categoriaNome:"Farmácia",
+      icone:"🩹", desc:"Higiene, beleza e cuidados do dia a dia. Loja de exemplo de Ouro Preto do Oeste.",
+      tempo:"25 a 40 min", taxa:4.00,
+      itens:[
+        {id:"sabonete", nome:"Sabonete em barra — pacote com 3", desc:"Pacote com três unidades.", preco:7.90},
+        {id:"cremedental", nome:"Creme dental 90 g", desc:"Com flúor, tubo de 90 g.", preco:6.90},
+        {id:"hidratante", nome:"Hidratante corporal 400 ml", desc:"Para pele seca, frasco de 400 ml.", preco:22.90},
+        {id:"fralda", nome:"Fralda descartável — pacote médio", desc:"Tamanhos P, M ou G; informe na observação.", preco:39.90}
+      ]}
+
+  ];
+
+  var EXTRAS = [
+    {id:"queijo", nome:"Queijo extra", preco:4.00},
+    {id:"bacon", nome:"Bacon crocante", preco:6.00},
+    {id:"ovo", nome:"Ovo frito", preco:3.00},
+    {id:"catupiry", nome:"Catupiry", preco:5.00},
+    {id:"cebola", nome:"Cebola caramelizada", preco:3.00},
+    {id:"molho", nome:"Molho especial da casa", preco:2.00},
+    {id:"semcebola", nome:"Sem cebola", preco:0}
+  ];
+  function extraPorId(id){ for(var i=0;i<EXTRAS.length;i++) if(EXTRAS[i].id===id) return EXTRAS[i]; return null; }
+
+  var lojaAtual = null;          // loja aberta no cardápio
+  var carrinho = { lojaId:null, entries:{} }; // chave -> {itemId, extras:[], qty}
+  var pendente = null;           // {loja, item, extras} aguardando confirmação de troca
+  var montando = null;           // {loja, item} no painel de adicionais
+
+  function $(id){ return document.getElementById(id); }
+  function moeda(v){ return v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"}); }
+  function lojaPorId(id){ for(var i=0;i<LOJAS.length;i++) if(LOJAS[i].id===id) return LOJAS[i]; return null; }
+  function anunciar(msg){ $("live").textContent = ""; setTimeout(function(){ $("live").textContent = msg; }, 40); }
+
+  /* ---------- lojas ---------- */
+  function renderLojas(filtro){
+    var box = $("stores"); box.innerHTML = "";
+    LOJAS.forEach(function(loja){
+      if(filtro !== "todas" && loja.categoria !== filtro) return;
+      var card = document.createElement("article");
+      card.className = "store";
+      card.innerHTML =
+        '<div class="tile tile-'+loja.categoria+'" aria-hidden="true">'+loja.icone+'</div>' +
+        '<div><p class="cat">'+loja.categoriaNome+' · loja de exemplo fictícia</p><h3>'+loja.nome+'</h3></div>' +
+        '<p class="desc">'+loja.desc+'</p>' +
+        '<p class="meta"><span>Entrega: <b>'+loja.tempo+'</b></span><span>Taxa: <b>'+moeda(loja.taxa)+'</b></span></p>';
+      var btn = document.createElement("button");
+      btn.type = "button"; btn.className = "btn btn-primary btn-block";
+      btn.textContent = "Ver cardápio de " + loja.nome;
+      btn.setAttribute("aria-label", "Ver cardápio de " + loja.nome + ", loja de exemplo fictícia de Ouro Preto do Oeste");
+      btn.addEventListener("click", function(){ abrirLoja(loja); });
+      card.appendChild(btn);
+      box.appendChild(card);
+    });
+  }
+
+  document.querySelectorAll("#lojas .filter-btn").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      document.querySelectorAll("#lojas .filter-btn").forEach(function(b){ b.setAttribute("aria-pressed","false"); });
+      btn.setAttribute("aria-pressed","true");
+      renderLojas(btn.getAttribute("data-filter"));
+      var f = btn.getAttribute("data-filter");
+      var qtd = LOJAS.filter(function(l){ return f==="todas" || l.categoria===f; }).length;
+      anunciar("Filtro aplicado: " + btn.textContent + ". " + qtd +
+        (qtd===1 ? " loja de exemplo na lista." : " lojas de exemplo na lista."));
+    });
+  });
+
+  /* ---------- cardápio ---------- */
+  function abrirLoja(loja){
+    lojaAtual = loja;
+    $("cardapio").hidden = false;
+    $("cardapio-titulo").textContent = loja.nome;
+    $("cardapio-sub").textContent = loja.categoriaNome + " · entrega em " + loja.tempo +
+      " · taxa de entrega " + moeda(loja.taxa) + " · loja de exemplo";
+    atualizarAvisoTroca();
+    renderMenu();
+    $("cardapio-titulo").focus();
+    $("cardapio").scrollIntoView({block:"start"});
+  }
+
+  $("voltar-lojas").addEventListener("click", function(){
+    $("cardapio").hidden = true;
+    $("lojas-titulo").setAttribute("tabindex","-1");
+    $("lojas-titulo").focus();
+    $("lojas").scrollIntoView({block:"start"});
+  });
+
+  function conflito(loja){
+    return carrinho.lojaId && carrinho.lojaId !== loja.id && totalItens() > 0;
+  }
+  function atualizarAvisoTroca(){
+    var aviso = $("troca-aviso");
+    if(lojaAtual && conflito(lojaAtual)){
+      var outra = lojaPorId(carrinho.lojaId);
+      $("troca-texto").textContent = "Seu carrinho tem itens de " + outra.nome +
+        ". Cada pedido é de uma loja só: para pedir de " + lojaAtual.nome + ", limpe o carrinho primeiro.";
+      aviso.hidden = false;
+    } else {
+      aviso.hidden = true;
+    }
+  }
+  $("troca-limpar").addEventListener("click", function(){
+    carrinho = { lojaId:null, entries:{} };
+    atualizarAvisoTroca(); renderMenu(); renderCarrinho();
+    anunciar("Carrinho limpo. Agora você pode adicionar itens de " + lojaAtual.nome + ".");
+    $("cardapio-titulo").focus();
+  });
+
+  function chave(itemId, extras){ return itemId + "|" + (extras||[]).slice().sort().join(","); }
+  function precoUnitario(item, extras){
+    var v = item.preco;
+    (extras||[]).forEach(function(id){ var e = extraPorId(id); if(e) v += e.preco; });
+    return v;
+  }
+  function qtdVariante(itemId, extras){
+    var e = carrinho.entries[chave(itemId, extras)];
+    return e ? e.qty : 0;
+  }
+  function qtdItem(itemId){
+    var t = 0;
+    for(var k in carrinho.entries) if(carrinho.entries[k].itemId === itemId) t += carrinho.entries[k].qty;
+    return t;
+  }
+  function itemPorId(loja, id){ for(var i=0;i<loja.itens.length;i++) if(loja.itens[i].id===id) return loja.itens[i]; return null; }
+  function taxaAtual(loja){
+    var rec = document.querySelector('input[name="recebimento"]:checked');
+    return (rec && rec.value === "Retirada na loja") ? 0 : loja.taxa;
+  }
+
+  function controlesQuantidade(loja, item, extras, contexto){
+    extras = extras || [];
+    contexto = contexto || "cardapio";
+    var wrap = document.createElement("div");
+    var n = (carrinho.lojaId === loja.id) ? qtdVariante(item.id, extras) : 0;
+    var rotulo = item.nome + (extras.length ? " com " + extras.map(function(id){return extraPorId(id).nome;}).join(", ") : "");
+    var chaveFoco = contexto + "|" + chave(item.id, extras);
+    var onde = contexto === "carrinho" ? "no carrinho" : "no cardápio";
+    if(n === 0){
+      var add = document.createElement("button");
+      add.type = "button"; add.className = "add-first";
+      add.textContent = "Adicionar " + item.nome + " ao carrinho";
+      add.setAttribute("aria-label", "Adicionar uma unidade de " + rotulo + " ao carrinho, por " + moeda(precoUnitario(item, extras)));
+      add.setAttribute("data-focus-key", chaveFoco + "|adicionar");
+      add.addEventListener("click", function(){ mudarQtd(loja, item, 1, extras, contexto); });
+      wrap.appendChild(add);
+    } else {
+      wrap.className = "qty";
+      var menos = document.createElement("button");
+      menos.type = "button"; menos.textContent = "Remover";
+      menos.setAttribute("aria-label", "Remover uma unidade de " + rotulo + " " + onde + ". Quantidade atual no carrinho: " + n);
+      menos.setAttribute("data-focus-key", chaveFoco + "|remover");
+      menos.addEventListener("click", function(){ mudarQtd(loja, item, -1, extras, contexto); });
+      var count = document.createElement("span");
+      count.className = "count";
+      count.textContent = "Quantidade: " + n;
+      var mais = document.createElement("button");
+      mais.type = "button"; mais.className = "add"; mais.textContent = "Adicionar";
+      mais.setAttribute("aria-label", "Adicionar uma unidade de " + rotulo + " " + onde + ". Quantidade atual no carrinho: " + n);
+      mais.setAttribute("data-focus-key", chaveFoco + "|adicionar");
+      mais.addEventListener("click", function(){ mudarQtd(loja, item, 1, extras, contexto); });
+      wrap.appendChild(menos); wrap.appendChild(count); wrap.appendChild(mais);
+    }
+    return wrap;
+  }
+
+  /* ---------- montar lanche com adicionais ---------- */
+  function abrirMontar(loja, item){
+    if(conflito(loja)){
+      atualizarAvisoTroca();
+      anunciar("Seu carrinho tem itens de outra loja. Limpe o carrinho para pedir desta loja.");
+      $("troca-limpar").focus();
+      $("troca-aviso").scrollIntoView({block:"center"});
+      return;
+    }
+    montando = { loja: loja, item: item };
+    $("montar").hidden = false;
+    $("montar-titulo").textContent = "Montar: " + item.nome;
+    $("montar-base").textContent = item.desc + " Preço base: " + moeda(item.preco) + ".";
+    var box = $("montar-extras"); box.innerHTML = "";
+    EXTRAS.forEach(function(extra){
+      var label = document.createElement("label");
+      label.className = "check-card";
+      label.setAttribute("for", "adicional-" + extra.id);
+      var input = document.createElement("input");
+      input.type = "checkbox"; input.value = extra.id; input.id = "adicional-" + extra.id;
+      input.setAttribute("aria-label", "Adicional: " + extra.nome + (extra.preco > 0 ? ", mais " + moeda(extra.preco) : ", sem custo"));
+      input.addEventListener("change", atualizarBotaoMontar);
+      var t = document.createElement("span"); t.className = "t"; t.textContent = extra.nome;
+      var pr = document.createElement("span"); pr.className = "p";
+      pr.textContent = extra.preco > 0 ? "+ " + moeda(extra.preco) : "sem custo";
+      label.appendChild(input); label.appendChild(t); label.appendChild(pr);
+      box.appendChild(label);
+    });
+    atualizarBotaoMontar();
+    $("montar-titulo").focus();
+    $("montar").scrollIntoView({block:"start"});
+  }
+  function extrasSelecionados(){
+    var ids = [];
+    document.querySelectorAll("#montar-extras input:checked").forEach(function(i){ ids.push(i.value); });
+    return ids;
+  }
+  function atualizarBotaoMontar(){
+    if(!montando) return;
+    var total = precoUnitario(montando.item, extrasSelecionados());
+    $("montar-adicionar").textContent = "Adicionar " + montando.item.nome + " montado ao carrinho, por " + moeda(total);
+    $("montar-adicionar").setAttribute("aria-label",
+      "Adicionar uma unidade de " + montando.item.nome + " montado ao carrinho, por " + moeda(total));
+  }
+  $("montar-adicionar").addEventListener("click", function(){
+    if(!montando) return;
+    var m = montando, extras = extrasSelecionados();
+    $("montar").hidden = true; montando = null;
+    mudarQtd(m.loja, m.item, 1, extras, "montar");
+  });
+  $("montar-cancelar").addEventListener("click", function(){
+    var itemId = montando ? montando.item.id : null;
+    $("montar").hidden = true; montando = null;
+    anunciar("Montagem cancelada. Nada foi adicionado ao carrinho.");
+    var alvo = itemId ? document.querySelector('[data-focus-key="montar|' + itemId + '"]') : null;
+    if(alvo) alvo.focus(); else $("cardapio-titulo").focus();
+  });
+
+  function renderMenu(){
+    var list = $("menu-list"); list.innerHTML = "";
+    if(!lojaAtual) return;
+    lojaAtual.itens.forEach(function(item){
+      var li = document.createElement("li");
+      li.className = "menu-item";
+      var info = document.createElement("div");
+      info.className = "info";
+      var noCarrinho = (carrinho.lojaId === lojaAtual.id) ? qtdItem(item.id) : 0;
+      info.innerHTML = "<h3>"+item.nome+"</h3><p class='desc'>"+item.desc+"</p>" +
+        "<p class='price'>"+moeda(item.preco)+(item.montar ? " <span style='font-weight:400;color:var(--muted);font-size:.9rem'>(adicionais à parte)</span>" : "")+"</p>" +
+        (item.montar && noCarrinho > 0 ? "<p class='in-cart'>"+noCarrinho+(noCarrinho===1?" unidade":" unidades")+" no carrinho — ajuste no resumo do pedido.</p>" : "");
+      li.appendChild(info);
+      if(item.montar){
+        var btn = document.createElement("button");
+        btn.type = "button"; btn.className = "add-first";
+        btn.textContent = "Montar e adicionar " + item.nome;
+        btn.setAttribute("data-focus-key", "montar|" + item.id);
+        btn.setAttribute("aria-label", "Montar " + item.nome + " escolhendo recheios e adicionais, a partir de " + moeda(item.preco) + ", e adicionar ao carrinho");
+        (function(loja, it){ btn.addEventListener("click", function(){ abrirMontar(loja, it); }); })(lojaAtual, item);
+        li.appendChild(btn);
+      } else {
+        li.appendChild(controlesQuantidade(lojaAtual, item, [], "cardapio"));
+      }
+      list.appendChild(li);
+    });
+  }
+
+  /* ---------- carrinho ---------- */
+  function totalItens(){
+    var t = 0; for(var k in carrinho.entries) t += carrinho.entries[k].qty; return t;
+  }
+  function subtotal(){
+    var loja = lojaPorId(carrinho.lojaId); if(!loja) return 0;
+    var s = 0;
+    for(var k in carrinho.entries){
+      var e = carrinho.entries[k], item = itemPorId(loja, e.itemId);
+      if(item) s += e.qty * precoUnitario(item, e.extras);
+    }
+    return s;
+  }
+
+  function mudarQtd(loja, item, delta, extras, contexto){
+    extras = extras || [];
+    if(delta > 0 && conflito(loja)){
+      pendente = { loja: loja, item: item, extras: extras, contexto: contexto };
+      var outra = lojaPorId(carrinho.lojaId);
+      $("dialog-texto").textContent = "Seu carrinho tem itens de " + outra.nome +
+        ". Para adicionar " + item.nome + " de " + loja.nome +
+        ", o carrinho atual será limpo. Quer continuar?";
+      var dlg = $("dialog-troca");
+      if(typeof dlg.showModal === "function"){ dlg.showModal(); }
+      else {
+        atualizarAvisoTroca();
+        anunciar($("dialog-texto").textContent);
+        $("troca-limpar").focus();
+        $("troca-aviso").scrollIntoView({block:"center"});
+      }
+      return;
+    }
+    aplicarQtd(loja, item, delta, extras, contexto);
+  }
+  function confirmarTroca(){
+    if(!pendente) return;
+    carrinho = { lojaId:null, entries:{} };
+    var p = pendente; pendente = null;
+    aplicarQtd(p.loja, p.item, 1, p.extras, p.contexto);
+    atualizarAvisoTroca();
+  }
+  $("dialog-confirmar").addEventListener("click", function(){
+    $("dialog-troca").close(); confirmarTroca();
+  });
+  $("dialog-cancelar").addEventListener("click", function(){
+    $("dialog-troca").close(); pendente = null;
+    anunciar("Tudo bem, seu carrinho continua como estava.");
+  });
+
+  function aplicarQtd(loja, item, delta, extras, contexto){
+    extras = extras || [];
+    if(!carrinho.lojaId) carrinho.lojaId = loja.id;
+    var k = chave(item.id, extras);
+    var n = qtdVariante(item.id, extras) + delta;
+    if(n <= 0){ delete carrinho.entries[k]; }
+    else { carrinho.entries[k] = { itemId: item.id, extras: extras.slice(), qty: n }; }
+    if(totalItens() === 0) carrinho.lojaId = null;
+    renderMenu(); renderCarrinho(); atualizarAvisoTroca();
+    var rotulo = item.nome + (extras.length ? " com " + extras.map(function(id){return extraPorId(id).nome;}).join(", ") : "");
+    if(delta > 0) anunciar(rotulo + " adicionado. Carrinho com " + totalItens() +
+      (totalItens()===1 ? " item" : " itens") + ", total " + moeda(subtotal() + taxaAtual(lojaPorId(carrinho.lojaId)||loja)) + ".");
+    else anunciar(n > 0 ? "Uma unidade de " + rotulo + " removida. Agora são " + n + " no carrinho."
+                         : rotulo + " removido do carrinho.");
+    esconderPreview();
+    restaurarFocoQuantidade(item, extras, contexto, delta, n);
+  }
+
+  function restaurarFocoQuantidade(item, extras, contexto, delta, n){
+    var acao = (n === 0 || delta > 0) ? "adicionar" : "remover";
+    var chaveItem = chave(item.id, extras || []);
+    var candidatos = [];
+    if(contexto && contexto !== "montar") candidatos.push(contexto + "|" + chaveItem + "|" + acao);
+    candidatos.push("cardapio|" + chaveItem + "|" + acao);
+    candidatos.push("carrinho|" + chaveItem + "|" + acao);
+    candidatos.push("montar|" + item.id);
+    for(var i = 0; i < candidatos.length; i++){
+      var alvo = document.querySelector('[data-focus-key="' + candidatos[i] + '"]');
+      if(alvo && !alvo.closest("[hidden]")){ alvo.focus(); return; }
+    }
+    var titulo = $("cardapio-titulo");
+    if(titulo && !$("cardapio").hidden) titulo.focus();
+  }
+
+  function renderCarrinho(){
+    var loja = lojaPorId(carrinho.lojaId);
+    var tem = loja && totalItens() > 0;
+    $("carrinho-vazio").hidden = !!tem;
+    $("carrinho-conteudo").hidden = !tem;
+    var bar = $("cartbar");
+    if(!tem){
+      bar.hidden = true;
+      document.body.classList.remove("has-cartbar");
+      return;
+    }
+    $("carrinho-loja").innerHTML = "Pedido de <strong>" + loja.nome + "</strong> (loja de exemplo)";
+    var list = $("cart-list"); list.innerHTML = "";
+    Object.keys(carrinho.entries).forEach(function(k){
+      var e = carrinho.entries[k], item = itemPorId(loja, e.itemId);
+      if(!item) return;
+      var unit = precoUnitario(item, e.extras);
+      var li = document.createElement("li");
+      li.className = "cart-item";
+      var name = document.createElement("div");
+      name.className = "name";
+      var extrasTxt = e.extras.length
+        ? "Adicionais: " + e.extras.map(function(id){ var x = extraPorId(id); return x.nome + (x.preco ? " (+" + moeda(x.preco) + ")" : ""); }).join(", ") + " · "
+        : "";
+      name.innerHTML = item.nome + "<span>" + extrasTxt + moeda(unit) + " cada</span>";
+      li.appendChild(name);
+      li.appendChild(controlesQuantidade(loja, item, e.extras, "carrinho"));
+      var total = document.createElement("div");
+      total.className = "line-total";
+      total.textContent = moeda(unit * e.qty);
+      total.setAttribute("aria-label", "Subtotal de " + item.nome + ": " + moeda(unit * e.qty));
+      li.appendChild(total);
+      list.appendChild(li);
+    });
+    var sub = subtotal(), taxa = taxaAtual(loja);
+    $("subtotal").textContent = moeda(sub);
+    $("taxa-label").textContent = taxa === 0 ? "Retirada na loja (sem taxa)" : "Taxa de entrega (" + loja.nome + ")";
+    $("taxa").textContent = moeda(taxa);
+    $("total").textContent = moeda(sub + taxa);
+    bar.hidden = false;
+    document.body.classList.add("has-cartbar");
+    $("cartbar-total").textContent = moeda(sub + taxa);
+    $("cartbar-info").textContent = totalItens() + (totalItens()===1 ? " item" : " itens") + " · " + loja.nome;
+    $("cartbar-btn").textContent = "Revisar pedido, total " + moeda(sub + taxa);
+    $("cartbar-btn").setAttribute("aria-label",
+      "Revisar o pedido de " + loja.nome + " com " + totalItens() +
+      (totalItens()===1 ? " item" : " itens") + ", total de " + moeda(sub + taxa) +
+      ", e preencher os dados da entrega");
+  }
+
+  $("cartbar-btn").addEventListener("click", function(){
+    $("pedido-titulo").setAttribute("tabindex","-1");
+    $("pedido-titulo").focus();
+    $("pedido").scrollIntoView({block:"start"});
+  });
+
+  /* ---------- checkout ---------- */
+  document.querySelectorAll('input[name="recebimento"]').forEach(function(r){
+    r.addEventListener("change", function(){
+      renderCarrinho(); esconderPreview();
+      var totalTxt = totalItens() > 0 ? " Total do pedido: " + $("total").textContent + "." : "";
+      anunciar(r.value === "Retirada na loja"
+        ? "Retirada na loja selecionada, sem taxa de entrega e sem precisar de endereço." + totalTxt
+        : "Entrega no endereço selecionada, com a taxa de entrega no total." + totalTxt);
+    });
+  });
+  document.querySelectorAll('input[name="pagamento"]').forEach(function(r){
+    r.addEventListener("change", function(){
+      $("troco-field").hidden = !(r.checked && r.value === "Dinheiro na entrega");
+      anunciar("Forma de pagamento selecionada: " + r.value + "." +
+        (r.value === "Dinheiro na entrega" ? " Apareceu o campo opcional de troco, logo abaixo." : ""));
+    });
+  });
+
+  function esconderPreview(){ $("preview").hidden = true; }
+
+  $("checkout").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var erros = [];
+    var loja = lojaPorId(carrinho.lojaId);
+    if(!loja || totalItens() === 0){
+      erros.push({texto:"Adicione pelo menos um item ao carrinho, escolhendo uma loja acima.", alvo:"lojas-titulo"});
+    }
+    var nome = $("nome").value.trim();
+    var endereco = $("endereco").value.trim();
+    var bairro = $("bairro").value.trim();
+    var obs = $("obs").value.trim();
+    var troco = $("troco").value.trim();
+    var pag = document.querySelector('input[name="pagamento"]:checked');
+    var rec = document.querySelector('input[name="recebimento"]:checked');
+    var retirada = rec && rec.value === "Retirada na loja";
+    var horario = $("horario").value;
+
+    $("nome").setAttribute("aria-invalid", nome ? "false" : "true");
+    $("endereco").setAttribute("aria-invalid", (retirada || endereco) ? "false" : "true");
+    $("bairro").setAttribute("aria-invalid", (retirada || bairro) ? "false" : "true");
+    if(!nome) erros.push({texto:"Informe seu nome.", alvo:"nome"});
+    if(!retirada && !endereco) erros.push({texto:"Informe o endereço de entrega, ou escolha retirada na loja.", alvo:"endereco"});
+    if(!retirada && !bairro) erros.push({texto:"Informe o bairro, ou escolha retirada na loja.", alvo:"bairro"});
+    if(!pag) erros.push({texto:"Escolha a forma de pagamento.", alvo:"pagamento-grupo"});
+
+    var box = $("erros");
+    if(erros.length){
+      var ul = $("erros-lista"); ul.innerHTML = "";
+      erros.forEach(function(e){
+        var li = document.createElement("li");
+        var a = document.createElement("a");
+        a.href = "#"; a.textContent = e.texto;
+        a.addEventListener("click", function(ev2){
+          ev2.preventDefault();
+          var alvo = $(e.alvo);
+          if(e.alvo === "pagamento-grupo"){
+            var first = document.querySelector('input[name="pagamento"]');
+            if(first) first.focus();
+          } else if(alvo){
+            if(alvo.tagName !== "INPUT" && alvo.tagName !== "TEXTAREA") alvo.setAttribute("tabindex","-1");
+            alvo.focus();
+            alvo.scrollIntoView({block:"center"});
+          }
+        });
+        li.appendChild(a); ul.appendChild(li);
+      });
+      box.hidden = false;
+      esconderPreview();
+      box.focus();
+      box.scrollIntoView({block:"center"});
+      return;
+    }
+    box.hidden = true;
+
+    var sub = subtotal(), taxa = taxaAtual(loja), total = sub + taxa;
+    var linhas = [];
+    linhas.push("Olá, " + loja.nome + "! Quero fazer um pedido pelo Delivery da Cidade, de Ouro Preto do Oeste, Rondônia.");
+    linhas.push("");
+    linhas.push("Nome: " + nome);
+    linhas.push("");
+    linhas.push("Itens do pedido:");
+    var itensResumo = [];
+    Object.keys(carrinho.entries).forEach(function(k){
+      var e = carrinho.entries[k], item = itemPorId(loja, e.itemId);
+      if(!item) return;
+      var unit = precoUnitario(item, e.extras);
+      linhas.push("- " + e.qty + "x " + item.nome + ": " + moeda(unit * e.qty));
+      if(e.extras.length){
+        linhas.push("   Adicionais: " + e.extras.map(function(id){ var x = extraPorId(id); return x.nome + (x.preco ? " (+" + moeda(x.preco) + ")" : ""); }).join(", "));
+      }
+      itensResumo.push(e.qty + "x " + item.nome + (e.extras.length ? " (" + e.extras.map(function(id){return extraPorId(id).nome;}).join(", ") + ")" : ""));
+    });
+    linhas.push("");
+    linhas.push("Subtotal: " + moeda(sub));
+    linhas.push(retirada ? "Retirada na loja: sem taxa" : "Taxa de entrega: " + moeda(taxa));
+    linhas.push("Total: " + moeda(total));
+    linhas.push("");
+    if(retirada){
+      linhas.push("Recebimento: retirada na loja");
+    } else {
+      linhas.push("Recebimento: entrega");
+      linhas.push("Endereço: " + endereco);
+      linhas.push("Bairro: " + bairro);
+    }
+    linhas.push("Horário: " + horario);
+    linhas.push("Pagamento: " + pag.value);
+    if(pag.value === "Dinheiro na entrega" && troco) linhas.push("Troco para: " + troco);
+    if(obs) linhas.push("Observação: " + obs);
+    linhas.push("");
+    if(pag.value === "Pix" || pag.value === "Cartão pelo link da loja"){
+      linhas.push("Pode me enviar o link de pagamento, por favor? Aguardo a confirmação. Obrigado!");
+    } else {
+      linhas.push("Aguardo a confirmação do pedido. Obrigado!");
+    }
+
+    var textoMensagem = linhas.join("\n");
+    $("mensagem").textContent = textoMensagem;
+    $("enviar-whatsapp").href = "https://wa.me/5569993753602?text=" + encodeURIComponent(textoMensagem);
+    $("preview-note").textContent =
+      "Demonstração: ao tocar em “Enviar pedido para o WhatsApp do Junior”, o WhatsApp abre com esta mensagem pronta e você confirma o envio por lá. " +
+      "A loja " + loja.nome + " é um exemplo fictício e nenhuma cobrança real é feita. " +
+      (pag.value === "Dinheiro na entrega"
+        ? "O pagamento em dinheiro seria combinado na entrega."
+        : "Pix ou cartão entram só como forma de pagamento escolhida no pedido; o Junior poderá responder com a chave Pix ou o link de pagamento.") +
+      " Seu pedido de teste também apareceu no Painel da loja, logo abaixo, como pedido novo.";
+    registrarPedidoTeste({
+      cliente: nome + " (seu pedido de teste)",
+      itens: itensResumo,
+      horario: horario,
+      pagamento: pag.value,
+      recebimento: retirada ? "Retirada na loja" : "Entrega",
+      total: total
+    });
+    $("preview").hidden = false;
+    $("preview-titulo").focus();
+    $("preview").scrollIntoView({block:"start"});
+    anunciar("Mensagem do pedido gerada. Total de " + moeda(total) + ". Você pode enviar para o WhatsApp do Junior ou copiar a mensagem.");
+  });
+
+  $("copiar").addEventListener("click", function(){
+    var texto = $("mensagem").textContent;
+    function ok(){ anunciar("Mensagem copiada. Agora é só colar onde quiser mostrar."); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(texto).then(ok, function(){ copiarManual(texto); });
+    } else {
+      copiarManual(texto);
+    }
+    function copiarManual(t){
+      var ta = document.createElement("textarea");
+      ta.value = t; ta.setAttribute("readonly","");
+      ta.style.position = "absolute"; ta.style.left = "-9999px";
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand("copy"); ok(); }
+      catch(e){ anunciar("Não consegui copiar automaticamente. Selecione o texto da mensagem e copie manualmente."); }
+      document.body.removeChild(ta);
+    }
+  });
+
+  $("novo-pedido").addEventListener("click", function(){
+    carrinho = { lojaId:null, entries:{} };
+    $("checkout").reset();
+    $("troco-field").hidden = true;
+    $("erros").hidden = true;
+    esconderPreview();
+    renderMenu(); renderCarrinho(); atualizarAvisoTroca();
+    anunciar("Pedido de teste limpo. Escolha uma loja para começar de novo.");
+    $("lojas-titulo").setAttribute("tabindex","-1");
+    $("lojas-titulo").focus();
+    $("lojas").scrollIntoView({block:"start"});
+  });
+
+
+  /* ---------- painel da loja (demonstração) ---------- */
+  var STATUS = [
+    {id:"novo", nome:"Novo"},
+    {id:"preparo", nome:"Em preparo"},
+    {id:"saiu", nome:"Saiu para entrega"},
+    {id:"entregue", nome:"Entregue"}
+  ];
+  var pedidos = [
+    {id:"001", cliente:"Ana (cliente fictícia)", horario:"Hoje às 18:42", pagamento:"Pix",
+     recebimento:"Entrega — Centro", total:56.90, status:0,
+     itens:["1x X-tudo (Bacon crocante, Catupiry)", "1x Refrigerante lata 350 ml"]},
+    {id:"002", cliente:"Carlos (cliente fictício)", horario:"Hoje às 18:55", pagamento:"Cartão pelo link da loja",
+     recebimento:"Retirada na loja às 19:30", total:40.00, status:1,
+     itens:["2x Cachorro-quente completo (Queijo extra)"]},
+    {id:"003", cliente:"Beatriz (cliente fictícia)", horario:"Hoje às 19:03", pagamento:"Dinheiro na entrega",
+     recebimento:"Entrega — Bairro das Flores", total:42.00, status:2,
+     itens:["1x Hambúrguer simples (Ovo frito, Molho especial da casa)", "1x Batata frita média"]},
+    {id:"004", cliente:"Roberto (cliente fictício)", horario:"Hoje às 17:58", pagamento:"Pix",
+     recebimento:"Entrega — Centro", total:31.00, status:3,
+     itens:["1x Cachorro-quente completo", "1x Refrigerante lata 350 ml", "Adicional: Queijo extra"]}
+  ];
+  function registrarPedidoTeste(dados){
+    pedidos = pedidos.filter(function(p){ return p.id !== "teste"; });
+    pedidos.unshift({
+      id:"teste", cliente:dados.cliente, horario:dados.horario,
+      pagamento:dados.pagamento, recebimento:dados.recebimento,
+      total:dados.total, status:0, itens:dados.itens
+    });
+    renderPedidos();
+  }
+  var filtroPainel = "todos";
+  var lojaAbertaPainel = true;
+  document.querySelectorAll(".painel-filter").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      document.querySelectorAll(".painel-filter").forEach(function(b){ b.setAttribute("aria-pressed","false"); });
+      btn.setAttribute("aria-pressed","true");
+      filtroPainel = btn.getAttribute("data-status-filter");
+      renderPedidos();
+      anunciar("Filtro do painel aplicado: " + btn.textContent + ".");
+    });
+  });
+  $("painel-loja-toggle").addEventListener("click", function(){
+    lojaAbertaPainel = !lojaAbertaPainel;
+    this.setAttribute("aria-pressed", lojaAbertaPainel ? "true" : "false");
+    this.textContent = lojaAbertaPainel
+      ? "Loja aberta para pedidos (demonstração)"
+      : "Loja pausada para pedidos (demonstração)";
+    this.setAttribute("aria-label", lojaAbertaPainel
+      ? "Loja aberta para pedidos nesta demonstração. Ativar para pausar os pedidos."
+      : "Loja pausada para pedidos nesta demonstração. Ativar para reabrir os pedidos.");
+    anunciar(lojaAbertaPainel
+      ? "Demonstração: loja aberta para pedidos novamente."
+      : "Demonstração: loja pausada. Na versão real, novos pedidos parariam de chegar até reabrir.");
+  });
+
+  function renderPedidos(){
+    var box = $("orders"); box.innerHTML = "";
+    var contagem = STATUS.map(function(st){
+      return pedidos.filter(function(p){ return STATUS[p.status].id === st.id; }).length;
+    });
+    $("painel-resumo").textContent = "Resumo da demonstração: " + pedidos.length +
+      (pedidos.length===1 ? " pedido" : " pedidos") + " no total; " +
+      STATUS.map(function(st, i){ return contagem[i] + " com status " + st.nome; }).join("; ") + ".";
+    var visiveis = pedidos.filter(function(p){
+      return filtroPainel === "todos" || STATUS[p.status].id === filtroPainel;
+    });
+    if(visiveis.length === 0){
+      var vazio = document.createElement("p");
+      vazio.className = "panel-note";
+      vazio.textContent = "Nenhum pedido com esse status nesta demonstração. Escolha outro filtro acima.";
+      box.appendChild(vazio);
+    }
+    visiveis.forEach(function(pedido){
+      var card = document.createElement("article");
+      card.className = "order-card";
+      card.setAttribute("data-pedido-id", pedido.id);
+      var st = STATUS[pedido.status];
+      var top = document.createElement("div"); top.className = "top";
+      var h = document.createElement("h3");
+      h.textContent = (pedido.id === "teste" ? "Pedido de teste" : "Pedido " + pedido.id) + " — " + pedido.cliente;
+      var badge = document.createElement("span");
+      badge.className = "status status-" + st.id;
+      badge.textContent = "Status: " + st.nome;
+      top.appendChild(h); top.appendChild(badge);
+      card.appendChild(top);
+      var ul = document.createElement("ul");
+      pedido.itens.forEach(function(it){
+        var li = document.createElement("li"); li.textContent = it; ul.appendChild(li);
+      });
+      card.appendChild(ul);
+      var meta = document.createElement("p"); meta.className = "meta";
+      meta.innerHTML = "Horário: <b>" + pedido.horario + "</b><br>" +
+        "Recebimento: <b>" + pedido.recebimento + "</b><br>" +
+        "Pagamento: <b>" + pedido.pagamento + "</b><br>" +
+        "Total: <b>" + moeda(pedido.total) + "</b>";
+      card.appendChild(meta);
+      if(pedido.status < STATUS.length - 1){
+        var prox = STATUS[pedido.status + 1];
+        var btn = document.createElement("button");
+        btn.type = "button"; btn.className = "btn btn-primary btn-block";
+        btn.textContent = "Avançar status do pedido de " + pedido.cliente + " para: " + prox.nome;
+        btn.setAttribute("aria-label", "Avançar status do pedido de " + pedido.cliente + " de " + st.nome + " para " + prox.nome);
+        btn.addEventListener("click", function(){
+          pedido.status++;
+          renderPedidos();
+          anunciar("Pedido de " + pedido.cliente + " agora está: " + STATUS[pedido.status].nome + ".");
+          var cards = box.querySelectorAll(".order-card");
+          var novoBtn = null;
+          cards.forEach(function(card){
+            if(card.getAttribute("data-pedido-id") === String(pedido.id)) novoBtn = card.querySelector("button");
+          });
+          if(novoBtn) novoBtn.focus();
+          else {
+            var filtroAtivo = document.querySelector('.painel-filter[aria-pressed="true"]');
+            if(filtroAtivo) filtroAtivo.focus();
+          }
+        });
+        card.appendChild(btn);
+      } else {
+        var fim = document.createElement("p");
+        fim.className = "meta"; fim.innerHTML = "<b>Pedido concluído.</b> Obrigado!";
+        card.appendChild(fim);
+      }
+      box.appendChild(card);
+    });
+  }
+
+  /* ---------- simulador mensalidade x porcentagem ---------- */
+  function calcularSimulador(){
+    var pedidosMes = parseFloat($("sim-pedidos").value);
+    var ticket = parseFloat($("sim-ticket").value);
+    var percentual = parseFloat($("sim-percentual").value);
+    var mensalidade = parseFloat($("sim-mensalidade").value);
+    var box = $("sim-resultado");
+    if(!(pedidosMes > 0) || !(ticket > 0) || !(percentual >= 0) || !(mensalidade >= 0)){
+      box.innerHTML = "<p>Confira os números: pedidos por mês e valor médio precisam ser maiores que zero.</p>";
+      anunciar("Confira os números do simulador: pedidos por mês e valor médio precisam ser maiores que zero.");
+      return;
+    }
+    var faturamento = pedidosMes * ticket;
+    var custoPercentual = faturamento * percentual / 100;
+    var diferenca = custoPercentual - mensalidade;
+    var conclusao = diferenca > 0
+      ? "Com esses valores de exemplo, a mensalidade fixa sairia " + moeda(diferenca) + " mais barata por mês para a loja."
+      : (diferenca < 0
+        ? "Com esses valores de exemplo, a porcentagem sairia " + moeda(-diferenca) + " mais barata por mês para a loja. A mensalidade fixa compensa quando o volume de pedidos cresce."
+        : "Com esses valores de exemplo, os dois jeitos custam o mesmo por mês.");
+    box.innerHTML =
+      "<p><strong>Resultado com valores fictícios de exemplo:</strong></p>" +
+      "<p>Vendas estimadas no mês: " + moeda(faturamento) + " (" + pedidosMes + " pedidos de " + moeda(ticket) + " em média).</p>" +
+      "<p>Cobrando " + percentual + " por cento por pedido, a loja pagaria " + moeda(custoPercentual) + " por mês.</p>" +
+      "<p>Com mensalidade fixa, a loja pagaria " + moeda(mensalidade) + " por mês, sem porcentagem em cima de cada pedido.</p>" +
+      "<p><strong>" + conclusao + "</strong></p>";
+    anunciar("Simulação calculada. " + conclusao);
+  }
+  $("sim-calcular").addEventListener("click", calcularSimulador);
+
+  renderLojas("todas");
+  renderCarrinho();
+  renderPedidos();
+})();
+</script>
+</body>
+</html>
